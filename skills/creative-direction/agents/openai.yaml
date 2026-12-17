@@ -1,0 +1,4 @@
+interface:
+  display_name: "Creative Direction"
+  short_description: "Develop, compare and art-direct visual ideas"
+  default_prompt: "Use $creative-direction to find the strongest visual idea for my title and show me why it works."
