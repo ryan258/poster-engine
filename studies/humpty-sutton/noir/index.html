@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Humpty Sutton · Five woodcuts</title>
+<style>body{background:#141312;color:#fff1da;font:18px system-ui;margin:1em}nav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}button{font:inherit;padding:10px 15px;background:#37322c;color:inherit;border:0;cursor:pointer}button[aria-pressed=true]{background:#ffbe74;color:black}button:focus-visible{outline:3px solid white}main{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}figure{margin:1em 0;width:min(100%,max(220px,18vw))}figure[hidden]{display:none}main.single figure{width:min(100%,52vh)}img{width:100%;display:block}figcaption{margin-top:.4em}header{text-align:center;margin-bottom:12px}</style>
+<header>Humpty Sutton · A–E or 1–5 to focus · 0 for all</header>
+<nav><button>All</button><button>A</button><button>B</button><button>C</button><button>D</button><button>E</button></nav>
+<main><figure><a href="A-alley.png"><img src="A-alley.png" alt="A girl in red casts a wolf shadow under the detective’s gaze."></a><figcaption>A · German Expressionism · The Alley</figcaption></figure>
+<figure><a href="B-crown.png"><img src="B-crown.png" alt="A king with a castle crown fixes his gaze on Sutton as the lettering beneath him splits."></a><figcaption>B · Constructivism · The Crown</figcaption></figure>
+<figure><a href="C-fortune.png"><img src="C-fortune.png" alt="The skeleton queen reveals a card showing a cracked egg below a tower."></a><figcaption>C · Mexican folk printmaking · The Fortune</figcaption></figure>
+<figure><a href="D-bridge.png"><img src="D-bridge.png" alt="The detective’s reflection in a snowy river wears his hat and has a wolf’s muzzle."></a><figcaption>D · Japanese woodblock · The Bridge</figcaption></figure>
+<figure><a href="E-jaws.png"><img src="E-jaws.png" alt="A fluorescent forest closes around the detective inside a wolf’s jaws."></a><figcaption>E · Psychedelic concert poster · The Jaws</figcaption></figure></main>
+<script>
+const buttons=[...document.querySelectorAll('button')]
+function show(n){
+ document.querySelector('main').classList.toggle('single',!!n)
+ document.querySelectorAll('figure').forEach((f,i)=>f.hidden=!!n&&i+1!==n)
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===n))
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i))
+document.onkeydown=e=>{if(!e.metaKey&&!e.ctrlKey&&!e.altKey&&/^[0-5a-e]$/i.test(e.key))show(Number(e.key)||' ABCDE'.indexOf(e.key.toUpperCase())>0&&' ABCDE'.indexOf(e.key.toUpperCase())||0)}
+show(0)
+</script></html>

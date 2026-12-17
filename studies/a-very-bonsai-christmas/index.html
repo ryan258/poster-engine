@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A Very Bonsai Christmas · Poster studies</title>
+<style>body{background:#101e26;color:#ffefcc;font:18px system-ui;text-align:center;margin:0}header{padding:14px}nav,main{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}button{border:0;background:#29414d;color:inherit;min-width:52px;min-height:48px;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#ffda88;color:#142431}:focus-visible{outline:3px solid coral}main{padding:12px}figure{margin:0;width:min(100%,max(238px,18.8vw))}main.solo figure{width:min(100%,51vh)}img{display:block;width:100%}figcaption{padding:6px}</style>
+<header>A Very Bonsai Christmas · A–E or 1–5 to focus · 0 for all</header>
+<nav><button>All</button><button>A</button><button>B</button><button>C</button><button>D</button><button>E</button></nav>
+<main><figure><a href="A-first-step.png"><img src="A-first-step.png" alt="A miniature pine steps out of a TV and spills snow onto a table."></a><figcaption>A · The First Step</figcaption></figure>
+<figure><a href="B-rooftops.png"><img src="B-rooftops.png" alt="Santa pursues a bonsai sledding on its pot above the rooftops."></a><figcaption>B · Rooftop Getaway</figcaption></figure>
+<figure><a href="C-shadow.png"><img src="C-shadow.png" alt="A tiny walking bonsai casts the shadow of a tall Christmas fir."></a><figcaption>C · The Long Shadow</figcaption></figure>
+<figure><a href="D-paper-bridge.png"><img src="D-paper-bridge.png" alt="A child offers the tree a lantern on a bridge in a pop-up book."></a><figcaption>D · The Paper Bridge</figcaption></figure>
+<figure><a href="E-lost-signal.png"><img src="E-lost-signal.png" alt="A tree-shaped gap remains in the static after the pine walks away."></a><figcaption>E · Lost Signal</figcaption></figure></main>
+<script>
+const buttons=[...document.querySelectorAll('button')]
+function show(n){
+ document.querySelector('main').classList.toggle('solo',n>0)
+ document.querySelectorAll('figure').forEach((f,i)=>f.hidden=n>0&&i+1!==n)
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===n))
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i))
+document.onkeydown=e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey)return
+ const k=e.key.toUpperCase(),n='0ABCDE'.indexOf(k)
+ if(n>=0)show(n)
+ else if(/^[1-5]$/.test(k))show(+k)
+}
+show(0)
+</script></html>

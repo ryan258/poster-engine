@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Runaway Bonsai · The Glasshouse</title>
+<style>body{margin:0;background:#191522;color:#fff4ca;font:18px system-ui;text-align:center}header{padding:12px}nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}button{background:#423650;color:inherit;min-width:48px;min-height:48px;border:0;font:inherit;cursor:pointer}button[aria-pressed=true]{color:#191522;background:#eeff69}:focus-visible{outline:3px solid orange}main{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;padding:16px}figure{margin:0;width:min(100%,max(250px,30vw))}main.solo figure{width:min(100%,52vh)}img{width:100%;display:block}figcaption{padding:6px}</style>
+<header>Runaway Bonsai · A–E or 1–5 to focus · O for original · 0 for all</header>
+<nav><button>All</button><button>A</button><button>B</button><button>C</button><button>D</button><button>E</button><button>O</button></nav>
+<main><figure><a href="editions/A-breakout.png"><img src="editions/A-breakout.png" alt="A gardener reaches for a sprinting tree as a porcelain pot spins away."></a><figcaption>A · The Breakout</figcaption></figure>
+<figure><a href="editions/B-groove.png"><img src="editions/B-groove.png" alt="The bonsai runs along the edge of an orange record."></a><figcaption>B · In the Groove</figcaption></figure>
+<figure><a href="editions/C-flight.png"><img src="editions/C-flight.png" alt="A winged bonsai lifts from a pot held by a woman under the moon."></a><figcaption>C · Night Flight</figcaption></figure>
+<figure><a href="editions/D-tracks.png"><img src="editions/D-tracks.png" alt="Root prints lead from an empty planter to a tree on a snowy ridge."></a><figcaption>D · Fresh Tracks</figcaption></figure>
+<figure><a href="editions/E-getaway.png"><img src="editions/E-getaway.png" alt="A bonsai grips the roof of a microbus speeding through the desert."></a><figcaption>E · The Getaway</figcaption></figure>
+<figure><a href="runaway-bonsai.png"><img src="runaway-bonsai.png" alt="A pine sprints across a tangerine sun."></a><figcaption>O · Original</figcaption></figure></main>
+<script>
+const buttons=[...document.querySelectorAll('button')]
+function show(n){
+ document.querySelector('main').classList.toggle('solo',n>0)
+ document.querySelectorAll('figure').forEach((f,i)=>f.hidden=n>0&&i+1!==n)
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===n))
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i))
+document.onkeydown=e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey)return
+ const k=e.key.toUpperCase(), n='0ABCDEO'.indexOf(k)
+ if(n>=0)show(n)
+ else if(/^[1-5]$/.test(k))show(+k)
+}
+show(0)
+</script></html>
