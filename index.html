@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poster Engine · Motion studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#1a1b1f;color:#fff6e5;font:17px system-ui}
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;max-width:1500px;margin:auto;min-height:100vh}
+section{display:grid;place-items:center;padding:24px;background:radial-gradient(#393940,#222328)}
+canvas{display:block;width:min(100%,calc(80vh - 40px));box-shadow:0 16px 42px #0006}
+aside{padding:32px 26px;align-self:center}
+h1{font-size:27px;letter-spacing:-1px;margin:0}
+small,#status{font:14px/1.5 monospace;color:#cecbc3}
+label{display:block;margin:19px 0 7px}
+output{float:right;font-family:monospace;color:#ffb596}
+input,button,select{width:100%;min-height:46px;accent-color:#ff936d;color:inherit;background:#303137;border:1px solid #65656a;border-radius:7px;padding:8px;font:inherit}
+input[type=range]{min-height:32px;padding:0;margin:0}
+button,select,input[type=range]{cursor:pointer}
+button:hover{border-color:white}
+:focus-visible{outline:3px solid #ffd38b;outline-offset:3px}
+nav{display:flex;gap:10px;margin:20px 0 10px}
+#export{background:#ff996d;color:#201810;font-weight:700}
+#status{min-height:42px;margin-top:12px}
+a{color:#ffb596;display:inline-block;padding:8px 10px 8px 0}
+@media(max-width:730px){main{display:block}section{padding:16px}canvas{width:min(100%,52vh)}aside{padding:20px}}
+</style>
+<main>
+<section><canvas id="screen" width="960" height="1200" aria-label="Motion poster preview"></canvas></section>
+<aside>
+<h1>Poster Engine</h1>
+<small id="mode">Starting renderer…</small>
+<label for="title">Poster title</label><input id="title" maxlength="40">
+<label for="palette">Ink palette</label><select id="palette"></select>
+<label for="grain">Film grain <output id="g"></output></label><input id="grain" type="range" min="0" max="30">
+<label for="drift">Camera drift <output id="d"></output></label><input id="drift" type="range" min="0" max="36">
+<label for="duration">Loop duration <output id="l"></output></label><input id="duration" type="range" min="2" max="10">
+<nav><button id="pause">Pause</button><button id="reset">Reset</button></nav>
+<button id="export">Export MP4 + GIF</button>
+<div id="status" role="status"></div>
+<small>Space · play / pause<br>← → · step one frame</small>
+</aside></main>
+<script type="module" src="editor.js"></script>
+</html>
